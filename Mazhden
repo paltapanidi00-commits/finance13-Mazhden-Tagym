@@ -1,0 +1,51 @@
+index.html
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance13: Қаржылық сценарийлер</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#2455a4" />
+</head>
+<body>
+  <main class="panel">
+    <h1>Finance13: оқу компаниясы</h1>
+    <p>Жарнама шығындарын талдау (теңге)</p>
+
+    <div class="summary">
+      <div>Түсім: <strong id="revenue">—</strong></div>
+      <div>Барлық шығын: <strong id="totalCost">—</strong></div>
+      <div>Нәтиже: <strong id="profit">—</strong></div>
+    </div>
+
+    <label>Жаңа сценарийдегі жарнама (₸):
+      <input id="adsInput" type="number" min="0" value="50000" />
+    </label>
+
+    <label>Түсім өсімі (%):
+      <input id="growthInput" type="number" min="0" max="100" value="0" />
+    </label>
+
+    <button id="calculateBtn">Сценарийлерді салыстыру</button>
+
+    <p id="message"></p>
+    <p id="breakEvenInfo"></p>
+
+    <div class="chartWrap">
+      <canvas id="financeChart"></canvas>
+    </div>
+  </main>
+
+  <script src="./chart.umd.min.js"></script>
+  <script src="./script.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
